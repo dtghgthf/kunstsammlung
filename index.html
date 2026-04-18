@@ -636,14 +636,235 @@
   }
 
   @media (max-width: 768px) {
-    header { padding: 0 20px; }
-    .hero { padding: 40px 20px 32px; grid-template-columns: 1fr; }
-    .stats { justify-content: flex-start; }
-    .toolbar { padding: 16px 20px; flex-wrap: wrap; }
-    .gallery { padding: 20px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-    .modal { grid-template-columns: 1fr; }
-    .modal-img-col { min-height: 260px; }
-    footer { padding: 20px; flex-direction: column; gap: 12px; }
+    header {
+      padding: 0 16px;
+      height: 64px;
+      justify-content: center;
+    }
+
+    nav {
+      position: absolute;
+      right: 16px;
+      gap: 4px;
+    }
+
+    nav button {
+      padding: 6px 12px;
+      font-size: 0.7rem;
+    }
+
+    .logo {
+      font-size: 1rem;
+    }
+
+    .logo span {
+      display: none;
+    }
+
+    .hero {
+      padding: 32px 16px 24px;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+    }
+
+    .hero p {
+      font-size: 0.85rem;
+      margin-top: 12px;
+    }
+
+    .stats {
+      justify-content: flex-start;
+      gap: 24px;
+    }
+
+    .stat-number {
+      font-size: 1.6rem;
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+    }
+
+    .toolbar {
+      padding: 12px 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.7rem;
+    }
+
+    .toolbar select {
+      font-size: 0.75rem;
+      padding: 6px 28px 6px 10px;
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .filter-label {
+      font-size: 0.65rem;
+      margin: 0;
+    }
+
+    .count-badge {
+      width: 100%;
+      text-align: center;
+      font-size: 0.7rem;
+      margin: 8px 0 0 0;
+    }
+
+    .gallery {
+      padding: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .work-card {
+      aspect-ratio: 3/4;
+    }
+
+    .work-card-title {
+      font-size: 0.9rem;
+    }
+
+    .work-card-artist {
+      font-size: 0.7rem;
+    }
+
+    .collection-card {
+      aspect-ratio: 3/4;
+    }
+
+    .collection-info {
+      padding: 12px;
+    }
+
+    .collection-title {
+      font-size: 1rem;
+    }
+
+    .collection-meta {
+      font-size: 0.7rem;
+      gap: 8px;
+    }
+
+    .modal-bg {
+      padding: 16px;
+    }
+
+    .modal {
+      grid-template-columns: 1fr;
+      max-width: 100%;
+      min-height: auto;
+    }
+
+    .modal-img-col {
+      min-height: 200px;
+    }
+
+    .modal-img-col img {
+      max-height: 300px;
+    }
+
+    .modal-info {
+      padding: 20px;
+    }
+
+    .modal-title {
+      font-size: 1.3rem;
+    }
+
+    .modal-artist {
+      font-size: 0.85rem;
+    }
+
+    .modal-field-label {
+      font-size: 0.65rem;
+    }
+
+    .modal-field-value {
+      font-size: 0.8rem;
+    }
+
+    .modal-tags {
+      gap: 4px;
+    }
+
+    .tag {
+      font-size: 0.65rem;
+      padding: 3px 8px;
+    }
+
+    .modal-close {
+      top: 12px;
+      right: 12px;
+      font-size: 1.2rem;
+    }
+
+    .foto-thumb {
+      width: 50px;
+      height: 50px;
+    }
+
+    .collection-modal-grid {
+      padding: 16px;
+    }
+
+    .collection-work-card {
+      aspect-ratio: 1;
+    }
+
+    .breadcrumb {
+      padding: 12px 16px;
+      font-size: 0.75rem;
+    }
+
+    footer {
+      padding: 16px;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.7rem;
+    }
+
+    footer a {
+      font-size: 0.7rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero {
+      padding: 24px 12px 16px;
+    }
+
+    .gallery {
+      padding: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .toolbar {
+      padding: 10px 12px;
+      gap: 8px;
+    }
+
+    .toolbar select {
+      min-width: 120px;
+    }
+
+    .modal-bg {
+      padding: 12px;
+    }
+
+    .modal-info {
+      padding: 16px;
+    }
+
+    .modal-field {
+      margin-bottom: 12px;
+    }
   }
 </style>
 </head>

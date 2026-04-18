@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kunstsammlung Echterhoff</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0d0b;
+    --bg2: #161410;
+    --surface: #1c1a16;
+    --border: #2e2b25;
+    --gold: #c8a96e;
+    --gold-dim: #8a7049;
+    --text: #e8e2d6;
+    --text-dim: #7a7268;
+    --text-mid: #b0a898;
+    --original: #4a9e6b;
+    --original-bg: #1a3326;
+    --tag-bg: #252219;
+    --overlay: rgba(14,13,11,0.96);
+    --collection-bg: #1a1612;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+  }
+
+  .logo span {
+    font-weight: 400;
+    font-style: italic;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    margin-left: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  nav {
+    display: flex;
+    gap: 8px;
+  }
+
+  nav {
+    gap: 16px;
+  }
+
+  nav button {
+    background: none;
+    border: 1px solid transparent;
+    color: var(--text-dim);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  nav button:hover { color: var(--text); border-color: var(--border); }
+  nav button.active { color: var(--gold); border-color: var(--gold-dim); background: rgba(200,169,110,0.06); }
+
+  /* HERO */
+  .hero {
+    padding: 64px 48px 48px;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 48px;
+    align-items: end;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--text);
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero p {
+    margin-top: 16px;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    max-width: 520px;
+  }
+
+  .stats {
+    display: flex;
+    gap: 32px;
+    flex-shrink: 0;
+  }
+
+  .stat {
+    text-align: right;
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  /* FILTERS */
+  .toolbar {
+    padding: 24px 48px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .filter-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-right: 4px;
+  }
+
+  .filter-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-mid);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    padding: 6px 14px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover { border-color: var(--gold-dim); color: var(--text); }
+  .filter-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(200,169,110,0.08); }
+
+  .count-badge {
+    margin-left: auto;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+  }
+
+  .toolbar select {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-mid);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    padding: 7px 12px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a7049' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 18px;
+    padding-right: 32px;
+  }
+
+  .toolbar select:hover {
+    border-color: var(--gold-dim);
+    color: var(--text);
+  }
+
+  .toolbar select:focus {
+    outline: none;
+    border-color: var(--gold);
+    color: var(--text);
+  }
+
+  .toolbar select option {
+    background: var(--bg2);
+    color: var(--text);
+  }
+
+  /* GALLERY */
+  .gallery {
+    padding: 40px 48px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  /* COLLECTION CARD */
+  .collection-card {
+    background: var(--collection-bg);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .collection-card:hover {
+    transform: scale(1.02);
+    border-color: var(--gold-dim);
+  }
+
+  .collection-preview {
+    display: flex;
+    background: var(--surface);
+    overflow: hidden;
+    aspect-ratio: 4/5;
+  }
+
+  .collection-preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: var(--surface);
+  }
+
+  .collection-info {
+    padding: 20px;
+  }
+
+  .collection-type {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .collection-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .collection-meta {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .collection-count {
+    color: var(--gold-dim);
+  }
+
+  /* WORK CARD */
+  .work-card {
+    background: var(--surface);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    transition: transform 0.3s ease;
+    border: 1px solid var(--border);
+  }
+
+  .work-card:hover { transform: scale(1.02); border-color: var(--gold-dim); }
+
+  .work-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    filter: brightness(0.85) saturate(0.9);
+  }
+
+  .work-card:hover .work-card-img {
+    transform: scale(1.04);
+    filter: brightness(0.95) saturate(1);
+  }
+
+  .work-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(14,13,11,0.92) 0%, rgba(14,13,11,0.3) 50%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .work-card:hover .work-card-overlay { opacity: 1; }
+
+  .work-card-always {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 20px 24px 20px;
+    background: linear-gradient(to top, rgba(14,13,11,0.88) 0%, transparent 100%);
+  }
+
+  .work-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  .work-card-artist {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    margin-top: 3px;
+    letter-spacing: 0.04em;
+  }
+
+  .badge-original {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--original-bg);
+    color: var(--original);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border: 1px solid rgba(74,158,107,0.3);
+  }
+
+  .badge-kategorie {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: rgba(14,13,11,0.7);
+    color: var(--text-dim);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border: 1px solid var(--border);
+    backdrop-filter: blur(4px);
+  }
+
+  /* MODAL */
+  .modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--overlay);
+    z-index: 999;
+    padding: 40px;
+    overflow-y: auto;
+  }
+
+  .modal-bg.open { display: flex; align-items: flex-start; justify-content: center; }
+
+  .modal {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    max-width: 900px;
+    width: 100%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 520px;
+    animation: modalIn 0.3s ease;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .modal-img-col {
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .modal-img-col img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    max-height: 600px;
+    padding: 16px;
+  }
+
+  .modal-info {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    font-size: 1.4rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s;
+    z-index: 10;
+  }
+
+  .modal-close:hover { color: var(--text); }
+
+  .modal-epoche {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .modal-artist {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .modal-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+
+  .modal-field {
+    margin-bottom: 16px;
+  }
+
+  .modal-field-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+  }
+
+  .modal-field-value {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+
+  .modal-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 24px;
+  }
+
+  .tag {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+  }
+
+  .tag-original {
+    background: var(--original-bg);
+    border-color: rgba(74,158,107,0.3);
+    color: var(--original);
+  }
+
+  .modal-foto-strip {
+    display: flex;
+    gap: 6px;
+    padding: 12px 40px;
+    border-top: 1px solid var(--border);
+    overflow-x: auto;
+    grid-column: 1 / -1;
+  }
+
+  .foto-thumb {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid transparent;
+    flex-shrink: 0;
+    opacity: 0.6;
+    transition: opacity 0.2s, border-color 0.2s;
+  }
+
+  .foto-thumb:hover, .foto-thumb.active { opacity: 1; border-color: var(--gold); }
+
+  /* COLLECTION MODAL */
+  .collection-modal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    padding: 40px;
+    grid-column: 1 / -1;
+  }
+
+  .collection-work-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    aspect-ratio: 1;
+    overflow: hidden;
+    transition: all 0.2s;
+  }
+
+  .collection-work-card:hover {
+    border-color: var(--gold);
+    transform: scale(1.02);
+  }
+
+  .collection-work-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .collection-work-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(14,13,11,0.95), transparent);
+    padding: 12px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .collection-work-card:hover .collection-work-info { opacity: 1; }
+
+  .collection-work-title {
+    font-size: 0.85rem;
+    color: var(--text);
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* BREADCRUMB */
+  .breadcrumb {
+    padding: 16px 48px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+  }
+
+  .breadcrumb button {
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    cursor: pointer;
+    font-size: inherit;
+  }
+
+  .breadcrumb button:hover { color: var(--gold); }
+  .breadcrumb span { color: var(--border); }
+
+  .breadcrumb .current { color: var(--text); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  footer a {
+    color: var(--gold-dim);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    transition: color 0.2s;
+  }
+
+  footer a:hover { color: var(--gold); }
+
+  .footer-text {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+  }
+
+  @media (max-width: 768px) {
+    header { padding: 0 20px; }
+    .hero { padding: 40px 20px 32px; grid-template-columns: 1fr; }
+    .stats { justify-content: flex-start; }
+    .toolbar { padding: 16px 20px; flex-wrap: wrap; }
+    .gallery { padding: 20px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .modal { grid-template-columns: 1fr; }
+    .modal-img-col { min-height: 260px; }
+    footer { padding: 20px; flex-direction: column; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Echterhoff <span>Kunstsammlung</span></div>
+  <nav>
+    <button class="active" onclick="navigateTo('kollektionen')">Kollektionen</button>
+    <button onclick="navigateTo('alle-werke')">Alle Werke</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Eine private<br><em>Kunstsammlung</em></h1>
+    <p>Gemälde, Drucke und antike Stiche — von klassischer Moderne bis zur topografischen Vedute des 19. Jahrhunderts. Dokumentiert und gesammelt in Köln.</p>
+  </div>
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-number" id="total-count">16</div>
+      <div class="stat-label">Werke gesamt</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">12</div>
+      <div class="stat-label">Originale</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">9</div>
+      <div class="stat-label">Künstler</div>
+    </div>
+  </div>
+</section>
+
+<div class="breadcrumb" id="breadcrumb" style="display: none;">
+  <button onclick="navigateTo('kollektionen')">Kollektionen</button>
+  <span>/</span>
+  <span class="current" id="breadcrumb-current"></span>
+</div>
+
+<div class="toolbar" id="toolbar" style="display: none;">
+  <span class="filter-label">Nach Künstler:</span>
+  <select id="artist-filter" onchange="filterAllWerke()">
+    <option value="">— Alle —</option>
+  </select>
+  <span class="filter-label" style="margin-left: 24px;">Nach Kategorie:</span>
+  <select id="category-filter" onchange="filterAllWerke()">
+    <option value="">— Alle —</option>
+    <option value="gemaelde">Gemälde</option>
+    <option value="stiche">Stiche</option>
+  </select>
+  <span class="count-badge" id="count-badge">16 Werke</span>
+</div>
+
+<div class="gallery" id="gallery"></div>
+
+<!-- WORK MODAL -->
+<div class="modal-bg" id="modal-bg" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    <div class="modal-img-col" id="modal-img-col">
+      <img id="modal-main-img" src="" alt="">
+    </div>
+    <div class="modal-info">
+      <div class="modal-epoche" id="modal-epoche"></div>
+      <div class="modal-title" id="modal-title"></div>
+      <div class="modal-artist" id="modal-artist"></div>
+      <hr class="modal-divider">
+      <div class="modal-field">
+        <div class="modal-field-label">Typ / Medium</div>
+        <div class="modal-field-value" id="modal-typ"></div>
+      </div>
+      <div class="modal-field">
+        <div class="modal-field-label">Stilrichtung</div>
+        <div class="modal-field-value" id="modal-stil"></div>
+      </div>
+      <div class="modal-field">
+        <div class="modal-field-label">Beschreibung</div>
+        <div class="modal-field-value" id="modal-desc"></div>
+      </div>
+      <div class="modal-tags" id="modal-tags"></div>
+    </div>
+    <div class="modal-foto-strip" id="modal-strip"></div>
+  </div>
+</div>
+
+<!-- COLLECTION MODAL -->
+<div class="modal-bg" id="collection-modal-bg" onclick="closeCollectionModal(event)">
+  <div class="modal" id="collection-modal" style="grid-template-columns: 1fr;">
+    <button class="modal-close" onclick="closeCollectionModalBtn()">✕</button>
+    <div class="modal-info" style="border-bottom: 1px solid var(--border);">
+      <div class="modal-epoche" id="collection-modal-type"></div>
+      <div class="modal-title" id="collection-modal-title"></div>
+      <div class="modal-artist" id="collection-modal-artist"></div>
+      <div class="modal-field-value" id="collection-modal-desc"></div>
+    </div>
+    <div class="collection-modal-grid" id="collection-modal-grid"></div>
+  </div>
+</div>
+
+<footer>
+  <span class="footer-text">Kunstsammlung Echterhoff — Köln</span>
+  <a href="https://drive.google.com/drive/folders/16wTLMadrZMlFQUAwBzkp_rhqldJpVrMQ" target="_blank">↗ Google Drive öffnen</a>
+</footer>
+
+<script>
+const DRIVE_THUMB = id => `https://drive.google.com/thumbnail?id=${id}&sz=w600`;
+const DRIVE_FULL  = id => `https://drive.google.com/thumbnail?id=${id}&sz=w1200`;
+
+// Einzelne Werke
+const werke = [
+  {
+    id: "matisse-interieur",
+    titel: "Interieur mit Zitronen",
+    kuenstler: "Henri Matisse",
+    typ: "Druck / Reproduktion",
+    stil: "Fauvismus / Klassische Moderne",
+    epoche: "20. Jh.",
+    beschreibung: "Farbintensives Interieur-Motiv mit Zitronen, typisch für Matisses dekorative Flächigkeit und leuchtende Farbgebung.",
+    kategorie: "gemaelde",
+    original: false,
+    thumb: "1o7kOoDZSbc7_Bf6iKn8mIlfnYC2oqW79",
+    fotos: [
+      { label: "Komplett", id: "1o7kOoDZSbc7_Bf6iKn8mIlfnYC2oqW79" },
+      { label: "Nahaufnahme", id: "1D6jHUkQ-0oc4Bb5eIp3UxCRuAMo40-IQ" },
+      { label: "Rückseite", id: "1WDBrSSpTYh9G5LbuJtdA89n0lPbpdfdS" },
+      { label: "Farbdetail", id: "11uDA0G7EbmilSjVA5FL-rmPcJsC4ReRY" }
+    ]
+  },
+  {
+    id: "matisse-nu",
+    titel: "Nu aux Oranges",
+    kuenstler: "Henri Matisse",
+    typ: "Druck / Reproduktion",
+    stil: "Fauvismus / Klassische Moderne",
+    epoche: "20. Jh.",
+    beschreibung: "Akt-Studie mit Orangen, charakteristisch für Matisses späte figurative Arbeiten mit mediterranem Flair.",
+    kategorie: "gemaelde",
+    original: false,
+    thumb: "1-vrgKkySNH2TG_uoOWVbXBO8DdcebhR1",
+    fotos: [
+      { label: "Komplett", id: "1-vrgKkySNH2TG_uoOWVbXBO8DdcebhR1" },
+      { label: "Nahaufnahme", id: "1gKP8ze7q4AeiSsXdTFlLSwecM3eOp-8i" },
+      { label: "Rückseite", id: "1a8NPRQjb6cnvgOMXxzAamZPPMNdUiELL" },
+      { label: "Detail", id: "1a8NPRQjb6cnvgOMXxzAamZPPMNdUiELL" }
+    ]
+  },
+  {
+    id: "chagall-guggenheim",
+    titel: "The Expressive Figure",
+    kuenstler: "Marc Chagall",
+    typ: "Druck / Reproduktion",
+    stil: "Expressionismus / Europäische Moderne",
+    epoche: "1986",
+    beschreibung: "Ausstellungsplakat der Guggenheim-Show (18. Juli – 1. Sept. 1986, New York). European Art in the Guggenheim Museum Collection.",
+    kategorie: "gemaelde",
+    original: false,
+    thumb: "1xu0FF03eKvfIqqRg5I48PWqZWCORxslV",
+    fotos: [
+      { label: "Komplett", id: "1xu0FF03eKvfIqqRg5I48PWqZWCORxslV" },
+      { label: "Rückseite", id: "1JrRUyW3vWtdgCdaNLUyPJ8BO0ysdNYOU" }
+    ]
+  },
+  {
+    id: "vettriano-butler",
+    titel: "The Singing Butler",
+    kuenstler: "Jack Vettriano",
+    typ: "Druck / Reproduktion",
+    stil: "Zeitgenössischer Realismus",
+    epoche: "20./21. Jh.",
+    beschreibung: "Reproduktion des meistverkauften Gemäldes Großbritanniens. Elegante, cineastische Strandszene mit tanzendem Paar.",
+    kategorie: "gemaelde",
+    original: false,
+    thumb: "1Gn-nssQ3JGir-jJZdkpWKLB2JT_rEh5w",
+    fotos: [
+      { label: "Komplett", id: "1Gn-nssQ3JGir-jJZdkpWKLB2JT_rEh5w" },
+      { label: "Nahaufnahme", id: "1vGKdOHWzukDXKxWkjAhdKvTLSx40jMYU" },
+      { label: "Rückseite", id: "1RjTpkQKWFf2-lQNMXOVLZgOBqlZZJLVB" }
+    ]
+  }
+];
+
+// Kollektionen
+const kollektionen = [
+  {
+    id: "diptychon",
+    titel: "Diptychon Blau-Weiß",
+    kuenstler: "Wilfriede Doppelfeld",
+    typ: "Kollektion",
+    stil: "Geometrische Abstraktion",
+    epoche: "1994",
+    beschreibung: "Zweiteiliges Originalgemälde. Klare geometrische Farbfelder in Blau und Weiß, minimalistisch und kraftvoll. Beide Teile signiert.",
+    kategorie: "gemaelde",
+    original: true,
+    collectionThumb: "1Iq2c2EuGaBdI64n38JRyoDmKQq9JekWl",
+    werke: [
+      {
+        id: "doppelfeld-diptychon-bild1",
+        titel: "Diptychon Blau-Weiß — Bild 1",
+        epoche: "1994",
+        beschreibung: "Erstes Bild des Diptychons.",
+        thumb: "174CG13zYzzivLFDa2JNKXBueF-UmU5s1",
+        fotos: [
+          { label: "Bild 1", id: "174CG13zYzzivLFDa2JNKXBueF-UmU5s1" },
+          { label: "Bild 1 Detail", id: "1j1gV2uCRRm9WGte7EvVxMALprETjDbqq" }
+        ]
+      },
+      {
+        id: "doppelfeld-diptychon-bild2",
+        titel: "Diptychon Blau-Weiß — Bild 2",
+        epoche: "1994",
+        beschreibung: "Zweites Bild des Diptychons.",
+        thumb: "1WUuIftfTrrjGHq4okrSnHR29wLzEKr3D",
+        fotos: [
+          { label: "Bild 2", id: "1WUuIftfTrrjGHq4okrSnHR29wLzEKr3D" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "kompositionen-2003",
+    titel: "Abstrakte Kompositionen (2003)",
+    kuenstler: "Wilfriede Doppelfeld",
+    typ: "Kollektion",
+    stil: "Geometrische Abstraktion",
+    epoche: "2003",
+    beschreibung: "Drei Originalgemälde aus 2003. Teil der abstrakten Werkserie des Kölner Malers mit charakteristischen Farbfeldern.",
+    kategorie: "gemaelde",
+    original: true,
+    collectionThumb: "1rxJ9CJp4rJ6NIKoPtg6ZEQaTf94Oe5no",
+    werke: [
+      {
+        id: "doppelfeld-beige-rosa",
+        titel: "Abstrakte Komposition Beige-Rosa-Linien",
+        epoche: "2003",
+        beschreibung: "Originalgemälde in Beige und Rosa mit charakteristischen Linien.",
+        thumb: "1-CN0KmP6tu1aXZuR1YUoBX7M4Nvy7jQD",
+        fotos: [
+          { label: "Komplett", id: "1-CN0KmP6tu1aXZuR1YUoBX7M4Nvy7jQD" }
+        ]
+      },
+      {
+        id: "doppelfeld-blau-ocker",
+        titel: "Abstrakte Komposition Blau-Ocker",
+        epoche: "2003",
+        beschreibung: "Originalgemälde in Blau und Ocker. Charakteristische Farbfeldmalerei.",
+        thumb: "1mSNu8Sn8byzWcYoB0vmS-Seb8nC9UoEb",
+        fotos: [
+          { label: "Komplett", id: "1mSNu8Sn8byzWcYoB0vmS-Seb8nC9UoEb" }
+        ]
+      },
+      {
+        id: "doppelfeld-gelb-grau-blau",
+        titel: "Abstrakte Komposition Gelb-Grau-Blau",
+        epoche: "2003",
+        beschreibung: "Originalgemälde in Gelb, Grau und Blau. Charakteristische Farbfeldmalerei.",
+        thumb: "1_EDz_0YBY_MZxn9fq0k2pcet03zkrVgi",
+        fotos: [
+          { label: "Komplett", id: "1_EDz_0YBY_MZxn9fq0k2pcet03zkrVgi" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "prakosa",
+    titel: "Harry Prakosa — Indonesische Dorfszenen",
+    kuenstler: "Harry Prakosa",
+    typ: "Kollektion",
+    stil: "Figurativer Realismus",
+    epoche: "Zeitgenössisch",
+    beschreibung: "Zwei Originalgemälde indonesischer Dorfszenen. Lebhaft figurative Darstellungen mit detaillierter Ausführung und persönlichen Signaturen des Künstlers.",
+    kategorie: "gemaelde",
+    original: true,
+    collectionThumb: "1zimxmzhOo9Ra63mgejT1RasmNmyGG0ef",
+    werke: [
+      {
+        id: "prakosa-v1",
+        titel: "Indonesische Dorfszene I",
+        epoche: "Zeitgenössisch",
+        beschreibung: "Originalgemälde einer indonesischen Dorfszene. Lebhaft figurative Darstellung, signiert. Zwei verschiedene Signaturen dokumentiert.",
+        thumb: "1zimxmzhOo9Ra63mgejT1RasmNmyGG0ef",
+        fotos: [
+          { label: "Komplett", id: "1zimxmzhOo9Ra63mgejT1RasmNmyGG0ef" },
+          { label: "Mit Maßband", id: "1rqKZJIrXHnVyzDjztD8BE-Ej_sKi9PxO" },
+          { label: "Nahaufnahme", id: "1WJh8PDMN-Gi_bFJiVaU0rG1c16ginqIA" },
+          { label: "Signatur 1", id: "1SMFdNK4A5qtq_rckKl9Opx1MaeOyBCje" },
+          { label: "Signatur 2", id: "1pu-lMVS8VtoNnpWlXgdbtZTm6ajfzKeY" }
+        ]
+      },
+      {
+        id: "prakosa-v2",
+        titel: "Indonesische Dorfszene II",
+        epoche: "Zeitgenössisch",
+        beschreibung: "Zweite Version der indonesischen Dorfszene. Ebenfalls Original, signiert.",
+        thumb: "1e3OvNzdwsHkyywNkPhAcLrlMWhcz13ap",
+        fotos: [
+          { label: "Komplett", id: "1e3OvNzdwsHkyywNkPhAcLrlMWhcz13ap" },
+          { label: "Nahaufnahme", id: "1CIMAmnM-A4FdZkhmx7adzixNIcIaPYcR" },
+          { label: "Signatur", id: "1IRLJmSHFtD2ZEUfYMgPV896k-T5FCCwP" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "stiche",
+    titel: "Antike Stiche & Veduten",
+    kuenstler: "Verschiedene Künstler",
+    typ: "Kollektion",
+    stil: "Topografische Vedute",
+    epoche: "18./19. Jahrhundert",
+    beschreibung: "Eine Sammlung antiker Kupfer- und Stahlstiche mit topografischen Motiven. Stadtansichten von Braunschweig, Salzburg und anderen historischen Orten.",
+    kategorie: "stiche",
+    original: true,
+    collectionThumb: "1O9-Op5dXnOglxpzOAJ1lqA-sINxDtmcr",
+    werke: [
+      {
+        id: "batty-lacey-salzburg",
+        titel: "Salzburg vom Mönchsberg",
+        kuenstler: "Batty & Lacey",
+        epoche: "Frühes 19. Jh.",
+        beschreibung: "Gezeichnet von Captn. Batty, gestochen von Samuel Lacey. Verlegt bei Rodwell & Martin, New Bond Street, London. Englischer Originalstich.",
+        thumb: "1O9-Op5dXnOglxpzOAJ1lqA-sINxDtmcr",
+        fotos: [
+          { label: "Komplett", id: "1O9-Op5dXnOglxpzOAJ1lqA-sINxDtmcr" },
+          { label: "Stich-Detail", id: "1gOYk2EfIEqHW4JL-Z0bon0P_0jwKujKQ" },
+          { label: "Detail oben", id: "1jwIliBs_Vdi3HgpVca0pl73v02x_o5Od" },
+          { label: "Titel", id: "1rxaj6k8MxM_fyMPJ72vPqcy4WOcgvldv" },
+          { label: "Signatur Batty", id: "1ZNCDcUTWILc3T2Bwo8Fbd0rX7QHljATq" },
+          { label: "Signatur Lacey", id: "1tTvA9F7moeRBr7fbPAzJclY--9W7YwHh" }
+        ]
+      },
+      {
+        id: "lemaître-brunswick",
+        titel: "St. André à Brunswick",
+        kuenstler: "Augustin François Lemaître",
+        epoche: "19. Jh.",
+        beschreibung: "Ansicht der Andreaskirche in Braunschweig. Kupferstich des bekannten französischen Grafikers Lemaître.",
+        thumb: "1An1_JLy71iM_b9vQFia6YHh26MaGUoLM",
+        fotos: [
+          { label: "Komplett", id: "1An1_JLy71iM_b9vQFia6YHh26MaGUoLM" },
+          { label: "Stich-Detail", id: "16CyCkGn16oVN23aeArLnb6oWcq89u74o" },
+          { label: "Titel & Signatur", id: "1-pBeI76lEl_IREl50bKJgOeIPbtw1fwS" }
+        ]
+      },
+      {
+        id: "wilhelmsburg-braunschweig",
+        titel: "Die Wilhelmsburg zu Braunschweig",
+        kuenstler: "Unbekannt",
+        epoche: "18./19. Jh.",
+        beschreibung: "Ansicht der Wilhelmsburg in Braunschweig, Residenz der Welfen. Historisch bedeutendes Stadtansicht-Motiv.",
+        thumb: "1QsYE2ycBy7UzXcYSGUaIGEmxv8hYrYpc",
+        fotos: [
+          { label: "Komplett", id: "1QsYE2ycBy7UzXcYSGUaIGEmxv8hYrYpc" },
+          { label: "Stich-Detail", id: "1dqH_8rZRjB9T2sKwi9AysYPYP6pDmFte" },
+          { label: "Titel", id: "16wVv3YbJ7nIxAjNlF3HnjihpUYQU8QqH" }
+        ]
+      },
+      {
+        id: "altstadtmarkt-braunschweig",
+        titel: "Braunschweig Altstadtmarkt",
+        kuenstler: "Unbekannt",
+        epoche: "18./19. Jh.",
+        beschreibung: "Ansicht des Altstadtmarkts mit der Martinikirche in Braunschweig. Klassisches Stadtansichtsmotiv.",
+        thumb: "1-6M7zo2kalMGumIT5MPBgD2_bfNtELsd",
+        fotos: [
+          { label: "Komplett", id: "1-6M7zo2kalMGumIT5MPBgD2_bfNtELsd" },
+          { label: "Stich-Detail", id: "1BP4ktymS9d3KA_4tIxWPAny09OrZC1-g" },
+          { label: "Titel", id: "1n0rW82xouwLo3FWMTsJ8VTTzY2BCf_1d" }
+        ]
+      },
+      {
+        id: "mozarts-geburtshaus",
+        titel: "Mozarts Geburtshaus",
+        kuenstler: "Unbekannt",
+        epoche: "18./19. Jh.",
+        beschreibung: "Ansicht des Geburtshauses von W.A. Mozart in Salzburg. Thematisch verwandt mit dem Batty & Lacey Salzburg-Stich.",
+        thumb: "10oesecC6KZp2qkv8wgb4ZeaxFwmvt19X",
+        fotos: [
+          { label: "Komplett", id: "10oesecC6KZp2qkv8wgb4ZeaxFwmvt19X" },
+          { label: "Stich-Detail", id: "1mDwBabVH4W8HbLUgw0q2HiIGN05zjZBf" },
+          { label: "Titel", id: "164fzTqGLZ2g1MWjHu2SjvGI_9d9fwW4n" }
+        ]
+      }
+    ]
+  }
+];
+
+let activeFilter = 'alle';
+let currentView = 'kollektionen';
+let activeCollection = null;
+let openedFromCollection = false;
+
+function driveImg(id, size = 600) {
+  return `https://lh3.googleusercontent.com/d/${id}=w${size}`;
+}
+
+// Navigation
+function navigateTo(view, collectionId = null) {
+  currentView = view;
+  activeCollection = collectionId;
+
+  const breadcrumb = document.getElementById('breadcrumb');
+  const toolbar = document.getElementById('toolbar');
+
+  if (view === 'kollektionen') {
+    breadcrumb.style.display = 'none';
+    toolbar.style.display = 'none';
+    renderKollektionen();
+  } else if (view === 'alle-werke') {
+    breadcrumb.style.display = 'none';
+    toolbar.style.display = 'flex';
+    renderAlleWerke();
+  }
+
+  // Update nav buttons
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+// Render Kollektionen-Ansicht
+function renderKollektionen() {
+  const gallery = document.getElementById('gallery');
+  gallery.innerHTML = '';
+
+  // Kollektionen zuerst
+  kollektionen.forEach((kollektion, i) => {
+    const card = document.createElement('div');
+    card.className = 'collection-card';
+    card.style.animationDelay = `${i * 0.05}s`;
+    card.onclick = () => openCollectionModal(kollektion.id);
+
+    card.innerHTML = `
+      <div class="collection-preview">
+        <img class="collection-preview-img" src="${driveImg(kollektion.collectionThumb, 600)}" loading="lazy">
+      </div>
+      <div class="collection-info">
+        <div class="collection-type">${kollektion.typ}</div>
+        <div class="collection-title">${kollektion.titel}</div>
+        <div class="collection-meta">
+          <span class="collection-count">${kollektion.werke.length} Werke</span>
+          <span>•</span>
+          <span>${kollektion.epoche}</span>
+          ${kollektion.original ? '<span style="color: var(--original);">✓ Original</span>' : ''}
+        </div>
+      </div>
+    `;
+
+    gallery.appendChild(card);
+  });
+
+  // Einzelwerke
+  werke.forEach((werk, i) => {
+    const card = document.createElement('div');
+    card.className = 'work-card';
+    card.style.animationDelay = `${(kollektionen.length + i) * 0.05}s`;
+    card.onclick = () => openModal(werk);
+
+    card.innerHTML = `
+      <img class="work-card-img" src="${driveImg(werk.thumb, 600)}" alt="${werk.titel}" loading="lazy">
+      ${werk.original ? '<div class="badge-original">Original</div>' : ''}
+      <div class="badge-kategorie">${werk.kategorie === 'stiche' ? 'Stich' : (werk.original ? 'Gemälde' : 'Druck')}</div>
+      <div class="work-card-overlay">
+        <div class="work-card-title">${werk.titel}</div>
+        <div class="work-card-artist">${werk.kuenstler}</div>
+      </div>
+    `;
+
+    gallery.appendChild(card);
+  });
+
+  updateCount(kollektionen.reduce((sum, k) => sum + k.werke.length, 0) + werke.length);
+}
+
+// Render Alle Werke-Ansicht (flaches Grid)
+function renderAlleWerke() {
+  updateArtistFilter();
+  filterAllWerke();
+}
+
+function updateArtistFilter() {
+  const artistSelect = document.getElementById('artist-filter');
+  const artists = new Set();
+
+  kollektionen.forEach(k => {
+    k.werke.forEach(w => {
+      artists.add(k.kuenstler);
+    });
+  });
+
+  werke.forEach(w => {
+    artists.add(w.kuenstler);
+  });
+
+  const currentValue = artistSelect.value;
+  artistSelect.innerHTML = '<option value="">— Alle —</option>';
+  Array.from(artists).sort().forEach(artist => {
+    const option = document.createElement('option');
+    option.value = artist;
+    option.textContent = artist;
+    artistSelect.appendChild(option);
+  });
+  artistSelect.value = currentValue;
+}
+
+function filterAllWerke() {
+  const gallery = document.getElementById('gallery');
+  gallery.innerHTML = '';
+
+  const selectedArtist = document.getElementById('artist-filter').value;
+  const selectedCategory = document.getElementById('category-filter').value;
+
+  let items = [];
+
+  // Sammle alle Werke aus Kollektionen (aufgefaltet)
+  kollektionen.forEach(k => {
+    k.werke.forEach(w => {
+      w._parentKollektion = k;
+      items.push(w);
+    });
+  });
+
+  // Addiere Einzelwerke
+  werke.forEach(w => items.push(w));
+
+  // Filtere
+  items = items.filter(w => {
+    const artist = w._parentKollektion ? w._parentKollektion.kuenstler : w.kuenstler;
+    const category = w._parentKollektion ? w._parentKollektion.kategorie : w.kategorie;
+
+    if (selectedArtist && artist !== selectedArtist) return false;
+    if (selectedCategory && category !== selectedCategory) return false;
+    return true;
+  });
+
+  updateCount(items.length);
+
+  items.forEach((werk, i) => {
+    const card = document.createElement('div');
+    card.className = 'work-card';
+    card.style.animationDelay = `${i * 0.03}s`;
+    card.onclick = () => openModal(werk);
+
+    card.innerHTML = `
+      <img class="work-card-img" src="${driveImg(werk.thumb, 600)}" alt="${werk.titel}" loading="lazy">
+      ${werk.original || (werk._parentKollektion && werk._parentKollektion.original) ? '<div class="badge-original">Original</div>' : ''}
+      <div class="badge-kategorie">${werk._parentKollektion ? (werk._parentKollektion.kategorie === 'stiche' ? 'Stich' : 'Gemälde') : (werk.kategorie === 'stiche' ? 'Stich' : (werk.original ? 'Gemälde' : 'Druck'))}</div>
+      <div class="work-card-overlay">
+        <div class="work-card-title">${werk.titel}</div>
+        <div class="work-card-artist">${werk._parentKollektion ? werk._parentKollektion.kuenstler : werk.kuenstler}</div>
+      </div>
+    `;
+
+    gallery.appendChild(card);
+  });
+}
+
+// Filter-Funktionen
+function filterByType(type) {
+  currentView = 'filter';
+  activeFilter = type;
+
+  const breadcrumb = document.getElementById('breadcrumb');
+  const toolbar = document.getElementById('toolbar');
+
+  breadcrumb.style.display = 'flex';
+  document.getElementById('breadcrumb-current').textContent = type === 'gemaelde' ? 'Gemälde' : type === 'stiche' ? 'Stiche' : 'Originale';
+  toolbar.style.display = 'none';
+
+  // Update nav buttons
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+
+  renderFiltered(type);
+}
+
+function setFilter(filter, btn) {
+  if (currentView !== 'home') {
+    navigateTo('home');
+    return;
+  }
+
+  activeFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderFiltered(filter);
+}
+
+function renderFiltered(filter) {
+  const gallery = document.getElementById('gallery');
+  gallery.innerHTML = '';
+
+  let items = [];
+
+  if (filter === 'original') {
+    // Alle Originale aus Kollektionen und Einzelwerken
+    kollektionen.filter(k => k.original).forEach(k => {
+      k.werke.forEach(w => {
+        w._parentKollektion = k;
+        items.push({...w, original: true});
+      });
+    });
+    werke.filter(w => w.original).forEach(w => items.push(w));
+  } else {
+    // Nach Kategorie filtern
+    kollektionen.filter(k => k.kategorie === filter).forEach(k => {
+      k.werke.forEach(w => {
+        w._parentKollektion = k;
+        items.push(w);
+      });
+    });
+    werke.filter(w => w.kategorie === filter).forEach(w => items.push(w));
+  }
+
+  updateCount(items.length);
+
+  items.forEach((werk, i) => {
+    const card = document.createElement('div');
+    card.className = 'work-card';
+    card.style.animationDelay = `${i * 0.03}s`;
+    card.onclick = () => openModal(werk);
+
+    card.innerHTML = `
+      <img class="work-card-img" src="${driveImg(werk.thumb, 600)}" alt="${werk.titel}" loading="lazy">
+      ${werk.original ? '<div class="badge-original">Original</div>' : ''}
+      <div class="badge-kategorie">${werk._parentKollektion ? (werk._parentKollektion.kategorie === 'stiche' ? 'Stich' : 'Gemälde') : (werk.kategorie === 'stiche' ? 'Stich' : (werk.original ? 'Gemälde' : 'Druck'))}</div>
+      <div class="work-card-overlay">
+        <div class="work-card-title">${werk.titel}</div>
+        <div class="work-card-artist">${werk.kuenstler || (werk._parentKollektion ? werk._parentKollektion.kuenstler : '')}</div>
+      </div>
+    `;
+
+    gallery.appendChild(card);
+  });
+}
+
+function updateCount(count) {
+  document.getElementById('count-badge').textContent = `${count} Werk${count !== 1 ? 'e' : ''}`;
+}
+
+// Work Modal
+let currentWerk = null;
+
+function openModal(werk) {
+  currentWerk = werk;
+  document.getElementById('modal-epoche').textContent = werk.epoche;
+  document.getElementById('modal-title').textContent = werk.titel;
+  document.getElementById('modal-artist').textContent = werk.kuenstler || (werk._parentKollektion ? werk._parentKollektion.kuenstler : '');
+  document.getElementById('modal-typ').textContent = werk.typ || 'Original-Gemälde';
+  document.getElementById('modal-stil').textContent = werk.stil || (werk._parentKollektion ? werk._parentKollektion.stil : 'Unbekannt');
+  document.getElementById('modal-desc').textContent = werk.beschreibung;
+
+  const tags = document.getElementById('modal-tags');
+  tags.innerHTML = '';
+  const kategorie = werk._parentKollektion ? werk._parentKollektion.kategorie : werk.kategorie;
+  tags.innerHTML += `<span class="tag">${kategorie === 'stiche' ? 'Stich' : 'Gemälde'}</span>`;
+  tags.innerHTML += `<span class="tag">${werk.epoche}</span>`;
+  if (werk.original || (werk._parentKollektion && werk._parentKollektion.original)) {
+    tags.innerHTML += `<span class="tag tag-original">✓ Original</span>`;
+  }
+
+  document.getElementById('modal-main-img').src = driveImg(werk.thumb, 1200);
+
+  const strip = document.getElementById('modal-strip');
+  strip.innerHTML = '';
+  if (werk.fotos && werk.fotos.length > 1) {
+    werk.fotos.forEach((foto, i) => {
+      const img = document.createElement('img');
+      img.className = 'foto-thumb' + (i === 0 ? ' active' : '');
+      img.src = driveImg(foto.id, 120);
+      img.title = foto.label;
+      img.onclick = () => {
+        document.getElementById('modal-main-img').src = driveImg(foto.id, 1200);
+        document.querySelectorAll('.foto-thumb').forEach(t => t.classList.remove('active'));
+        img.classList.add('active');
+      };
+      strip.appendChild(img);
+    });
+    strip.style.display = 'flex';
+  } else {
+    strip.style.display = 'none';
+  }
+
+  document.getElementById('modal-bg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal-bg')) closeModalBtn();
+}
+
+function closeModalBtn() {
+  document.getElementById('modal-bg').classList.remove('open');
+  document.body.style.overflow = '';
+  if (openedFromCollection && activeCollection) {
+    openedFromCollection = false;
+    setTimeout(() => openCollectionModal(activeCollection), 200);
+  }
+}
+
+// Collection Modal
+function openCollectionModal(collectionId) {
+  const kollektion = kollektionen.find(k => k.id === collectionId);
+  if (!kollektion) return;
+
+  document.getElementById('collection-modal-type').textContent = kollektion.typ;
+  document.getElementById('collection-modal-title').textContent = kollektion.titel;
+  document.getElementById('collection-modal-artist').textContent = kollektion.kuenstler;
+  document.getElementById('collection-modal-desc').textContent = kollektion.beschreibung;
+
+  const grid = document.getElementById('collection-modal-grid');
+  grid.innerHTML = '';
+
+  kollektion.werke.forEach((werk, i) => {
+    const card = document.createElement('div');
+    card.className = 'collection-work-card';
+    card.style.position = 'relative';
+    card.onclick = () => {
+      openedFromCollection = true;
+      activeCollection = collectionId;
+      document.getElementById('collection-modal-bg').classList.remove('open');
+      setTimeout(() => openModal(werk), 100);
+    };
+
+    card.innerHTML = `
+      <img src="${driveImg(werk.thumb, 400)}" alt="${werk.titel}" loading="lazy">
+      <div class="collection-work-info">
+        <div class="collection-work-title">${werk.titel}</div>
+      </div>
+    `;
+
+    grid.appendChild(card);
+  });
+
+  document.getElementById('collection-modal-bg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCollectionModal(e) {
+  if (e.target === document.getElementById('collection-modal-bg')) closeCollectionModalBtn();
+}
+
+function closeCollectionModalBtn() {
+  document.getElementById('collection-modal-bg').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeModalBtn();
+    closeCollectionModalBtn();
+  }
+});
+
+// Init
+renderKollektionen();
+</script>
+</body>
+</html>
